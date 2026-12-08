@@ -1,0 +1,15 @@
+// Үндсэн оролт. Бүтэц:
+//   _tokens     — өнгө, фонт, breakpoint, mixin
+//   _base       — reset, нийтлэг, a11y
+//   _layout     — header, footer
+//   _components — товч, карт, toast, dialog
+//   pages/*     — хуудас бүрийн стиль
+@use "tokens";
+@use "base";
+@use "layout";
+@use "components";
+@use "pages/home";
+@use "pages/catalog";
+@use "pages/cart-checkout";
+@use "pages/pages";
+@use "pages/admin";

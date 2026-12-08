@@ -1,0 +1,64 @@
+// Breakpoint-ууд
+$bp-sm: 480px;
+$bp-md: 768px;
+$bp-lg: 1000px;
+
+@mixin down($bp) {
+    @media (max-width: $bp) { @content; }
+}
+
+// Маягтын талбарын нийтлэг загвар (checkout, contact, auth)
+@mixin field-controls {
+    input:not([type="radio"]):not([type="checkbox"]),
+    select,
+    textarea {
+        width: 100%;
+        padding: 13px;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius-sm);
+        background: var(--white);
+        color: var(--ink);
+        font: inherit;
+
+        &:focus { border-color: var(--brown); }
+    }
+
+    textarea { resize: vertical; }
+}
+
+@mixin field-label {
+    display: block;
+    margin: 16px 0 8px;
+    color: var(--ink-soft);
+    font-weight: 600;
+
+    small { font-weight: 400; color: var(--muted); }
+}
+
+// Өнгө, фонт — ердийн CSS хувьсагч (runtime-д өөрчлөх боломжтой)
+:root {
+    --ink: #2e2119;          // үндсэн текст, гарчиг
+    --ink-soft: #554333;     // шошго
+    --muted: #6f5e4b;        // туслах текст (WCAG AA ≥ 4.5:1)
+    --brown: #704c32;        // үндсэн товч
+    --brown-dark: #533820;   // hover
+    --brown-deep: #39291e;   // админ sidebar
+    --accent: #a4774f;       // чимэглэл
+    --accent-strong: #8f6439;// цагаан текстэй дэвсгэр
+    --accent-text: #86592f;  // цайвар дэвсгэр дээрх акцент текст
+    --gold: #d8b48a;         // харанхуй дэвсгэр дээр
+    --cream: #faf8f4;
+    --sand: #eee5d8;
+    --sand-light: #f5f0e8;
+    --white: #fff;
+    --line: #eee5d9;
+    --line-strong: #d8c8b5;
+    --danger: #a34e3e;
+    --success: #3f6b46;
+
+    --font-body: "DM Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    --font-display: "Playfair Display", "Noto Serif", Georgia, serif;
+
+    --radius: 8px;
+    --radius-sm: 5px;
+}

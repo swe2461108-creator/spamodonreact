@@ -1,0 +1,58 @@
+@use "../tokens" as *;
+
+.hero {
+    min-height: 600px; display: flex; align-items: center;
+    background:
+        linear-gradient(90deg, rgba(39, 27, 18, .88), rgba(39, 27, 18, .25)),
+        url("/img/banner/hero.jpg") center / cover no-repeat;
+
+    h1 { font-size: clamp(40px, 6vw, 68px); max-width: 700px; color: #fff; }
+    p { max-width: 550px; margin: 25px 0; color: var(--sand); line-height: 1.8; }
+}
+.hero-content { color: #fff; }
+.hero-highlight { color: var(--gold); }
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; .btn { margin-right: 0; } }
+
+.features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.feature-item {
+    display: flex; align-items: center; gap: 18px; padding: 25px;
+    background: var(--white); border-radius: var(--radius);
+
+    > i { font-size: 28px; color: var(--accent-text); }
+    h3 { font-size: 18px; }
+    p { color: var(--muted); font-size: 14px; }
+}
+
+.category-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+.category-card {
+    background: var(--white); color: var(--ink); text-decoration: none;
+    border-radius: var(--radius); overflow: hidden;
+
+    img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .5s; }
+    &:hover img { transform: scale(1.04); }
+    .category-info { padding: 20px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    h3 { font-size: 19px; }
+    .category-info span { color: var(--accent-text); font-size: 14px; white-space: nowrap; }
+}
+.categories { padding-top: 0; }
+
+.product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+
+.brand-story { padding: 80px 0; background: var(--sand); }
+.story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+.story-image {
+    height: 420px; overflow: hidden; border-radius: var(--radius);
+    img { width: 100%; height: 100%; object-fit: cover; }
+}
+.story-content {
+    > span { font-size: 12px; letter-spacing: 3px; font-weight: 700; color: var(--accent-text); }
+    h2 { font-size: clamp(28px, 4vw, 38px); margin: 14px 0; }
+    p { color: var(--ink-soft); line-height: 1.9; margin-bottom: 22px; max-width: 60ch; }
+}
+
+@include down($bp-md) {
+    .hero { min-height: 450px; }
+    .features-grid, .category-grid, .story-grid { grid-template-columns: 1fr; }
+    .story-image { height: 300px; }
+    .section-padding { padding: 55px 0; }
+}
